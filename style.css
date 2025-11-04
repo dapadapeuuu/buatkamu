@@ -1,0 +1,276 @@
+/* Variabel Global & Reset */
+:root {
+    --font-main: 'Roboto', sans-serif;
+    --color-bg: #E5DDD5; /* Latar belakang ala WhatsApp */
+    --color-bg-chat: #f7f9fa; /* Latar belakang jendela chat */
+    --color-header: #008069; /* Hijau header */
+    --color-bubble-out: #DCF8C6; /* Hijau muda bubble (pesan Anda) */
+    --color-bubble-system: #E1F3FB; /* Biru muda bubble (sistem) */
+    --color-text-main: #333;
+    --color-text-light: #f1f1f1;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Fallback untuk browser lama */
+    height: 100svh; /* Solusi untuk browser mobile modern (iOS/Android) */
+    overflow: hidden;
+}
+
+/* --- Layar Pembuka --- */
+#start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-header);
+    color: var(--color-text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 100;
+    transition: opacity 0.5s ease;
+}
+.start-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.start-content p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+#start-button {
+    background: var(--color-text-light);
+    color: var(--color-header);
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+#start-button:hover {
+    transform: scale(1.05);
+}
+
+/* --- Kontainer Chat --- */
+#chat-container {
+    width: 100%;
+    height: 100%;
+    max-width: 500px; /* Lebar maks aplikasi chat */
+    max-height: 90vh; /* Tinggi maks di desktop */
+    margin: auto;
+    background: var(--color-bg-chat);
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Mulai tersembunyi */
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+#chat-container.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Header Chat */
+.chat-header {
+    background: var(--color-header);
+    color: var(--color-text-light);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow);
+    z-index: 10;
+}
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    background: #eee; /* Fallback jika foto tidak ada */
+}
+.header-info h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.header-info p {
+    font-size: 0.8rem;
+    font-weight: 300;
+}
+
+/* Badan Chat */
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    /* Latar belakang pattern chat */
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAABQTFRFAAAA/Pz8+Pj4+fn5/f399/f39vb29PT08vLy8fHx8PDw7u7u7e3t7Ozs6+vr6urq6Ojo5+fn5ubm5eXl5OTk4+Pj4uLi4eHh39/f3d3d////Ex0tAUiAACyFAAApAAAAzgAAAAQCvAAAAloAAACbiAABZgAAAAQAPFrjAAAAFHRSTlMAERGZz+7uIjOZmczMzJmqqv////////////////8AKqSb+gAAAAFiS0dEBfhvXjoAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQflChsOKg6R4F54AAABp0lEQVR42u3c226CMBQF0YMsCeEcCBEV//+n1SjSAYqtfDAzs+eLOaE/ZnYqLVYAAAAAAAD4vzzwXN/3d10Xfd/3bVt+3/dpmn73+76v63qM4/jBFwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgKMAxhgAAAAAAAAAAAAAAAAAAAAAAAD/5uGHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHgIAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAAAAAAAAAAAAAAAAAAAAD+zEMAAAAA... [truncated]');
+    background-color: var(--color-bg);
+}
+
+/* Gelembung Chat */
+.chat-bubble {
+    padding: 10px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    max-width: 80%;
+    clear: both;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    /* Mulai tersembunyi untuk animasi */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.chat-bubble.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Gelembung Pesan Keluar (Pesan Anda) */
+.chat-bubble.outgoing {
+    background-color: var(--color-bubble-out);
+    float: right;
+    border-bottom-right-radius: 3px;
+}
+
+/* Gelembung Pesan Sistem (Tanggal) */
+.chat-bubble.system-message {
+    float: none;
+    background-color: var(--color-bubble-system);
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    max-width: fit-content;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #555;
+    padding: 5px 12px;
+}
+
+/* Gelembung Gambar */
+.image-bubble {
+    padding: 5px; /* Padding lebih kecil untuk gambar */
+}
+.image-bubble img {
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+}
+.image-bubble .caption {
+    font-size: 0.85rem;
+    margin-top: 5px;
+    padding: 0 5px;
+    color: #444;
+}
+
+.final-message .signature {
+    font-style: italic;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    color: #555;
+}
+
+/* --- LIGHTBOX (Zoom Foto) --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+}
+.lightbox-content {
+    margin: auto;
+    display: block;
+    width: auto;
+    max-width: 90%;
+    max-height: 90vh;
+    animation: zoom 0.4s ease;
+}
+@keyframes zoom {
+    from {transform: scale(0.1)} 
+    to {transform: scale(1)}
+}
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Tombol Musik */
+#music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--color-header);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+#music-toggle.visible {
+    opacity: 1;
+}
+
+/* Responsif untuk Layar Kecil */
+@media (max-width: 500px) {
+    #chat-container {
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+    .chat-bubble {
+        max-width: 85%;
+    }
+}
+
+/* --- Wallpaper Override --- */
+.chat-body {
+    /* Layer 1: Overlay gelap. Ganti angka terakhir (0.4) untuk mengatur kegelapan. */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                      /* Layer 2: Gambar wallpaper Anda. */
+                      url('IMG_2588.JPG');
+    background-size: cover;
+    background-position: center;
+    background-color: transparent; /* Hapus warna fallback lama */
+}
